@@ -29,7 +29,56 @@ p{margin:0 0 12px}a{color:inherit}
 .js .in .rv,.js .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
 </style>
-<script>document.documentElement.classList.add('js')</script>
+<script>document.documentElement.classList.add('js');try{if(localStorage.getItem('sb-theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
+<style>
+/* Light theme: daylight. Mist #eef1f6, paper #ffffff, navy ink #0e1424, slate text #333d57, haze #5a6480, line #d6dce8, red #d42a36. */
+html[data-theme=light]{color-scheme:light;--night:#eef1f6;--deep:#ffffff;--line:#d6dce8;--ink:#0e1424;--silver:#2a3450;--haze:#5a6480;--red:#d42a36}
+html[data-theme=light] :focus-visible{outline-color:#0e1424}
+html[data-theme=light] body::after{opacity:.035}
+html[data-theme=light] nav.solid{background:rgba(243,245,249,.97)}
+html[data-theme=light] .menu-btn,html[data-theme=light] .theme-btn,html[data-theme=light] .menu .mclose{border-color:#c3cbdb}
+html[data-theme=light] .menu{background:rgba(243,245,249,.97)}
+html[data-theme=light] .hero{background:radial-gradient(ellipse 70% 80% at 72% 45%,#ffffff 0%,#eef1f6 70%)}
+html[data-theme=light] .intro .sub,html[data-theme=light] .scene p,html[data-theme=light] .fr p,html[data-theme=light] .contact p,html[data-theme=light] .call{color:#333d57}
+html[data-theme=light] .chip,html[data-theme=light] #copied{color:#1f7a4a}
+html[data-theme=light] .term{background:#141a2a;border-color:#141a2a;box-shadow:0 24px 50px rgba(14,20,36,.18)}
+html[data-theme=light] #field{opacity:.7}
+html[data-theme=light] .skyline{opacity:.14}
+html[data-theme=light] .board{box-shadow:0 20px 40px rgba(14,20,36,.14)}
+html[data-theme=light] .fr{border:1px solid var(--line)}
+html[data-theme=light] .fr a{color:#b91c28}
+html[data-theme=light] .off{background:radial-gradient(ellipse 60% 70% at 50% 40%,rgba(212,42,54,.07) 0%,rgba(212,42,54,0) 100%),linear-gradient(180deg,#eef1f6,#e6eaf1 120px)}
+html[data-theme=light] .contact{background:#dfe9f6}
+html[data-theme=light] .contact .card,html[data-theme=light] .hud{background:rgba(255,255,255,.88);border-color:var(--line);box-shadow:0 20px 50px rgba(14,20,36,.16)}
+html[data-theme=light] .hud .hrow .slug{color:#a8650f}
+html[data-theme=light] .bb li{border-color:#c3cbdb}
+html[data-theme=light] .bb li.now{border-color:#a8650f;box-shadow:0 0 0 3px rgba(168,101,15,.15)}
+html[data-theme=light] .bb li.r4{background:#0e1424;border-color:#0e1424;color:#fff}
+html[data-theme=light] .bb li.rW{background:#fde8ea;color:#b91c28}
+html[data-theme=light] .meter{background:#e3e8f1}
+html[data-theme=light] .meter .z4{background:rgba(168,101,15,.25)}
+html[data-theme=light] .meter .mk{background:#0e1424;box-shadow:none}
+html[data-theme=light] .call.big{color:var(--ink)}
+html[data-theme=light] .marquee{border-color:#0e1424;cursor:default}
+html[data-theme=light] .marquee .bulbs i{background:#d3d9e4;box-shadow:inset 0 0 0 1px #b3bccc;animation:none}
+html[data-theme=light] .marquee.lit .bulbs i{background:#ffd45c;box-shadow:0 0 7px 2px rgba(255,186,50,.55);animation:bulbOn .6s linear,chase 1.2s .6s infinite}
+@keyframes bulbOn{0%{opacity:.15}12%{opacity:1}22%{opacity:.15}36%{opacity:1}48%{opacity:.35}62%,100%{opacity:1}}
+.btn.red{color:#fff}
+.poster{color:#f4f6fb}
+.term .bar2 span{color:#8e97ad}
+/* theme switch + light flicker */
+.theme-btn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border-radius:999px;border:2px solid #39425e;background:none;color:var(--ink);cursor:pointer;flex:none}
+.theme-btn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.theme-btn .glass{transition:fill .3s}
+html[data-theme=light] .theme-btn .glass{fill:#ffd45c}
+html[data-theme=light] .theme-btn{box-shadow:0 0 18px rgba(255,200,60,.45)}
+.flick{position:fixed;inset:0;z-index:200;pointer-events:none;opacity:0}
+.flick.on{background:#fff;animation:flickOn .95s linear forwards}
+.flick.off{background:#05070d;animation:flickOff .85s linear forwards}
+@keyframes flickOn{0%{opacity:0}6%{opacity:.85}9%{opacity:0}16%{opacity:.6}19%{opacity:.05}26%{opacity:.95}30%{opacity:.3}37%{opacity:1}56%{opacity:1}100%{opacity:0}}
+@keyframes flickOff{0%{opacity:0}6%{opacity:.9}10%{opacity:.1}16%{opacity:.85}20%{opacity:.25}27%{opacity:1}55%{opacity:1}100%{opacity:0}}
+@media(max-width:720px){nav .mark i{display:none}nav .mark .mt small{font-size:11px}nav .wrap{gap:8px}.theme-btn,.menu-btn{width:42px;height:42px}nav .btn.red{padding:0 14px!important}}
+</style>
 </head>
 <body>
 <canvas id="sky" aria-hidden="true"></canvas>
@@ -50,8 +99,10 @@ p{margin:0 0 12px}a{color:inherit}
 <div id="leader" aria-hidden="true"><div class="fl"></div><div class="dial"><span class="x"></span><span class="y"></span><b id="num">3</b></div><button class="skip" id="skip" type="button">Skip intro</button></div>
 
 <style>
-nav{position:fixed;top:0;left:0;right:0;z-index:40;transition:background .3s}
-nav.solid{background:rgba(10,13,20,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav{position:fixed;top:0;left:0;right:0;z-index:40;border-bottom:1px solid transparent;transition:background .3s,border-color .3s,box-shadow .3s}
+nav.solid{box-shadow:0 6px 20px rgba(0,0,0,.18)}
+html[data-theme=light] nav.solid{box-shadow:0 6px 20px rgba(14,20,36,.08)}
+nav.solid{background:rgba(10,13,20,.97);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;align-items:center;gap:22px;min-height:64px}
 nav .mark{font:900 24px "Big Shoulders Display",sans-serif;text-decoration:none;margin-right:auto;display:flex;gap:10px;align-items:center}
 nav .mark i{width:12px;height:12px;border-radius:50%;background:var(--red)}
@@ -79,6 +130,7 @@ nav .mark .mt small{font:700 12px/1 "Courier Prime",monospace;color:var(--haze);
 <nav class="band" id="nav"><div class="wrap">
   <a class="mark" href="#top" aria-label="Personal portfolio of Suguna Bhaskar, back to top"><i></i><span class="mt"><small>Personal portfolio of</small><span>Bhaskar</span></span></a>
   <a class="lk" href="#scenes">Scenes</a><a class="lk" href="#reel">Reel</a><a class="lk" href="#credits">Credits</a><a class="lk" href="#off">Off the clock</a>
+  <button class="theme-btn" id="themeBtn" type="button" aria-label="Turn the lights on" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="glass" d="M9 17.5h6M9.5 20.5h5M12 2.8a6.2 6.2 0 0 0-3.6 11.25c.55.4.9 1.02.9 1.7v1.75h5.4v-1.75c0-.68.35-1.3.9-1.7A6.2 6.2 0 0 0 12 2.8z"/><path d="M10.4 12.2l1.6-2.4 1.6 2.4"/></svg></button>
   <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 20 14" aria-hidden="true"><path d="M1 2h18M1 7h18M5 12h14"/></svg>Menu</button>
   <a class="btn red" href="#contact" style="min-height:40px;padding:0 16px">Contact</a>
 </div></nav>
@@ -116,7 +168,7 @@ nav .mark .mt small{font:700 12px/1 "Courier Prime",monospace;color:var(--haze);
 .term .p{color:#ff8a92}.term .o{color:#9fb0d6}
 .term .cur{display:inline-block;width:8px;height:1.1em;vertical-align:-3px;background:#d6dcea;animation:blink 1s steps(2) infinite}
 @keyframes blink{50%{opacity:0}}
-@media(max-width:900px){.hgrid{grid-template-columns:minmax(0,1fr)}.term{display:none}#field{-webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.35),#000 70%);mask-image:linear-gradient(180deg,rgba(0,0,0,.35),#000 70%)}}
+@media(max-width:900px){.hgrid{grid-template-columns:minmax(0,1fr);gap:26px}.term pre{font-size:12.5px;padding:12px 14px 14px;min-height:14.5em}#field{-webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.35),#000 70%);mask-image:linear-gradient(180deg,rgba(0,0,0,.35),#000 70%)}}
 @media(max-width:720px){.hero .hwrap{padding-top:92px;padding-bottom:40px}.intro .sub{font-size:16px}.hero .ctas{gap:8px}.hero .ctas .btn{min-height:44px;padding:0 14px;font-size:15px}.hero .ctas .btn.red{flex:0 0 100%;justify-content:center}.hero .ctas .btn:not(.red){flex:1 1 0;justify-content:center}}
 </style>
 <header class="hero" id="top">
@@ -125,8 +177,8 @@ nav .mark .mt small{font:700 12px/1 "Courier Prime",monospace;color:var(--haze);
     <div class="intro">
       <p class="hi">Hi, I'm</p>
       <h1 id="name">Suguna Bhaskar</h1>
-      <p class="role">Backend and full-stack engineer. I build backend systems, data pipelines and the dashboards that run on them.</p>
-      <p class="sub">IIT Kharagpur graduate with three years building trading-test infrastructure at Morgan Stanley and internal platforms at Vodafone Idea.</p>
+      <p class="role">Backend and full-stack engineer.</p>
+      <p class="sub">IIT Kharagpur. Three years at Morgan Stanley and Vodafone Idea.</p>
       <div class="chip"><i></i>Available to join</div>
       <div class="ctas"><a class="btn red" href="#scenes">Watch the work</a><a class="btn" href="https://www.linkedin.com/in/suguna-bhaskar-tirupathi-469776225"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a><a class="btn" href="https://github.com/BhaskarSuguna"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57v-2c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22v3.29c0 .32.21.69.82.57A12 12 0 0 0 12 .3"/></svg>GitHub</a></div>
     </div>
@@ -297,10 +349,10 @@ nav .mark .mt small{font:700 12px/1 "Courier Prime",monospace;color:var(--haze);
 
 <style>
 .off{padding-block:clamp(44px,5vw,72px);background:radial-gradient(ellipse 60% 70% at 50% 40%,rgba(42,20,24,.6) 0%,rgba(42,20,24,0) 100%),linear-gradient(180deg,#0a0d14,#05070d 120px)}
-.marquee{position:relative;display:inline-block;padding:12px 22px;border:3px solid #c9a86a;border-radius:10px;margin:0 0 24px 9px}
-.marquee h2{font-size:clamp(28px,3.6vw,44px)}
-.marquee .bulbs{position:absolute;inset:-9px;pointer-events:none}
-.marquee .bulbs i{position:absolute;width:10px;height:10px;border-radius:50%;background:#ffe9b5;box-shadow:0 0 10px 3px rgba(255,214,140,.6);animation:chase 1.2s infinite}
+.marquee{position:relative;display:inline-block;padding:7px 14px;border:2px solid #c9a86a;border-radius:8px;margin:0 0 20px 7px}
+.marquee h2{font-size:clamp(19px,2vw,24px)}
+.marquee .bulbs{position:absolute;inset:-7px;pointer-events:none}
+.marquee .bulbs i{position:absolute;width:7px;height:7px;border-radius:50%;background:#ffe9b5;box-shadow:0 0 7px 2px rgba(255,214,140,.6);animation:chase 1.2s infinite}
 @keyframes chase{50%{opacity:.25;box-shadow:none}}
 .posters{position:relative;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
 .ptrack{position:relative;display:flex;width:max-content;padding:30px 0;background:#0e0f14;animation:reelby 36s linear infinite;--h:radial-gradient(circle at center,#05070d 5px,transparent 5.5px)}
@@ -383,15 +435,20 @@ nav .mark .mt small{font:700 12px/1 "Courier Prime",monospace;color:var(--haze);
 <style>
 .contact{position:relative;height:100svh;min-height:640px;overflow:hidden;background:#05070d}
 #stadium{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}
-.contact .card{position:absolute;left:max(5vw,16px);bottom:max(5vh,48px);z-index:2;max-width:min(520px,calc(100% - 32px));background:rgba(10,13,20,.78);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:18px;padding:24px}
-.contact h2{font-size:clamp(52px,8vw,96px);line-height:.9;margin:4px 0 12px}
+.contact .card{position:absolute;left:max(5vw,16px);bottom:max(5vh,48px);z-index:2;max-width:min(470px,calc(100% - 32px));background:rgba(10,13,20,.78);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:18px;padding:24px}
+.contact .card .cl{font:600 13px/1 "JetBrains Mono",ui-monospace,monospace;color:var(--haze);margin:0 0 12px}
+.contact h2{font:700 clamp(28px,3vw,38px)/1.12 "Instrument Sans",system-ui,sans-serif;letter-spacing:-.015em;margin:0 0 10px}
+.contact .clead{font-size:16px;line-height:1.55;max-width:44ch}
+.mailfield{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:12px;padding:6px 6px 6px 16px;margin-top:4px}
+.maddr{flex:1;font:500 15px/1.3 "JetBrains Mono",ui-monospace,monospace;color:var(--ink);text-decoration:none;overflow-wrap:anywhere}
+.maddr:hover{text-decoration:underline;text-underline-offset:3px}
+.mailfield .btn{min-height:42px;padding:0 14px;font-size:15px;flex:none}
+html[data-theme=light] .mailfield{background:#f3f5f9}
 .contact p{color:#c9cfdd;margin-bottom:14px}
-.mail{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.mail span{font:800 clamp(22px,2.8vw,30px)/1.1 "Big Shoulders Display",sans-serif;overflow-wrap:anywhere}
 #copied{min-height:1.5em;font-weight:600;font-size:15px;color:#86e0ad}
 #copied.cpop{animation:cpop .5s ease}
 @keyframes cpop{from{opacity:0;transform:translateY(6px)}}
-#copy{gap:10px;padding-left:16px}
+#copy{gap:8px;padding-left:12px}
 #copy .cue{width:28px;height:22px;overflow:visible;flex:none}
 #copy .cam,#copy .env,#copy .reel{transform-box:fill-box;transform-origin:center}
 #copy .reel{animation:spin 3s linear infinite}
@@ -438,7 +495,7 @@ nav .mark .mt small{font:700 12px/1 "Courier Prime",monospace;color:var(--haze);
 .hud .btn{width:100%;justify-content:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}
 .contact .card{transition:opacity .4s ease,transform .4s ease}
 .foot{position:absolute;left:max(5vw,16px);right:max(5vw,16px);bottom:12px;z-index:2;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--haze);font-size:13px;pointer-events:none}
-@media(max-width:720px){.hud{top:72px;left:12px;right:12px;width:auto;padding:10px 12px 12px}.hud .score{font-size:34px;margin:2px 0 8px}.bb li{width:26px;height:26px;font-size:13px}.bb{margin-bottom:10px}.call{font-size:14px;min-height:0}.call.big{font-size:22px}.meter{margin-bottom:10px}.contact.playing .card,.contact[data-mode=over] .card{opacity:0;transform:translateY(30px);pointer-events:none}.contact[data-mode=idle] .hud .score,.contact[data-mode=idle] .bb,.contact[data-mode=idle] .meter,.contact[data-mode=idle] .call{display:none}.contact[data-mode=idle] .hud .hrow{margin-bottom:8px}.contact .card{padding:18px;bottom:40px}.foot{bottom:10px;font-size:12px}.foot span:last-child{display:none}.contact h2{font-size:48px}.contact p{font-size:15px;line-height:1.5}.contact .row .btn,.mail .btn{min-height:44px;padding:0 14px;font-size:15px}.contact .row a[href^=mailto]{display:none}}
+@media(max-width:720px){.hud{top:72px;left:12px;right:12px;width:auto;padding:10px 12px 12px}.hud .score{font-size:34px;margin:2px 0 8px}.bb li{width:26px;height:26px;font-size:13px}.bb{margin-bottom:10px}.call{font-size:14px;min-height:0}.call.big{font-size:22px}.meter{margin-bottom:10px}.contact.playing .card,.contact[data-mode=over] .card{opacity:0;transform:translateY(30px);pointer-events:none}.contact[data-mode=idle] .hud .score,.contact[data-mode=idle] .bb,.contact[data-mode=idle] .meter,.contact[data-mode=idle] .call{display:none}.contact[data-mode=idle] .hud .hrow{margin-bottom:8px}.contact .card{padding:18px;bottom:40px}.foot{bottom:10px;font-size:12px}.foot span:last-child{display:none}.contact h2{font-size:28px}.contact p{font-size:15px;line-height:1.5}.contact .row .btn{min-height:44px;padding:0 14px;font-size:15px}.maddr{font-size:13.5px}.contact .clead{font-size:15px}}
 </style>
 <section class="contact" id="contact">
   <canvas id="stadium" aria-label="A 3D cricket stadium at night with a one-over batting game. Drag to look around."></canvas>
@@ -452,12 +509,12 @@ nav .mark .mt small{font:700 12px/1 "Courier Prime",monospace;color:var(--haze);
   </div>
   <footer class="foot"><span>Tirupathi Suguna Bhaskar, Bengaluru</span><span>Updated December 2026</span></footer>
   <div class="card">
-    <div class="slug">POST-CREDITS SCENE</div>
-    <h2>Let's talk</h2>
-    <p>I can join right away, with no notice period. Email is the fastest way to reach me, and I'm happy to send my CV.</p>
-    <div class="mail"><span>trinibhaskar@gmail.com</span><button class="btn red" id="copy" type="button"><svg class="cue" viewBox="0 0 34 26" aria-hidden="true"><g class="cam" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><g class="reel"><circle cx="9" cy="6" r="4.5"/><path d="M9 3v6M6 6h6"/></g><g class="reel"><circle cx="20" cy="6" r="4.5"/><path d="M20 3v6M17 6h6"/></g><rect x="3" y="12" width="20" height="12" rx="2"/><path d="M23 16l8-4v12l-8-4z"/></g><g class="env" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><rect x="4" y="6" width="26" height="17" rx="2"/><path class="flap" d="M5 8l12 8 12-8"/></g></svg>Copy email</button></div>
+    <p class="cl">~/contact</p>
+    <h2>Let's work together.</h2>
+    <p class="clead">Open to SDE 2 roles in Bengaluru or remote, and free to join right away. Email is the quickest way to reach me, and I'm happy to send my CV.</p>
+    <div class="mailfield"><a class="maddr" href="mailto:trinibhaskar@gmail.com">trinibhaskar@gmail.com</a><button class="btn red" id="copy" type="button"><svg class="cue" viewBox="0 0 34 26" aria-hidden="true"><g class="cam" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><g class="reel"><circle cx="9" cy="6" r="4.5"/><path d="M9 3v6M6 6h6"/></g><g class="reel"><circle cx="20" cy="6" r="4.5"/><path d="M20 3v6M17 6h6"/></g><rect x="3" y="12" width="20" height="12" rx="2"/><path d="M23 16l8-4v12l-8-4z"/></g><g class="env" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><rect x="4" y="6" width="26" height="17" rx="2"/><path class="flap" d="M5 8l12 8 12-8"/></g></svg>Copy</button></div>
     <div id="copied" aria-live="polite"></div>
-    <div class="row"><a class="btn" href="mailto:trinibhaskar@gmail.com">Email me</a><a class="btn" href="https://www.linkedin.com/in/suguna-bhaskar-tirupathi-469776225"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a><a class="btn" href="https://github.com/BhaskarSuguna"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57v-2c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22v3.29c0 .32.21.69.82.57A12 12 0 0 0 12 .3"/></svg>GitHub</a></div>
+    <div class="row"><a class="btn" href="https://www.linkedin.com/in/suguna-bhaskar-tirupathi-469776225"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a><a class="btn" href="https://github.com/BhaskarSuguna"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57v-2c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22v3.29c0 .32.21.69.82.57A12 12 0 0 0 12 .3"/></svg>GitHub</a></div>
   </div>
 </section>
 
@@ -492,11 +549,11 @@ nav .mark .mt small{font:700 12px/1 "Courier Prime",monospace;color:var(--haze);
   /* ---------- marquee bulbs ---------- */
   const bulbs = $('bulbs');
   const placeBulbs = () => {
-    const w = bulbs.clientWidth, h = bulbs.clientHeight, gap = 26, out = [];
+    const w = bulbs.clientWidth, h = bulbs.clientHeight, gap = 18, out = [];
     let i = 0;
     for (let x = 0; x <= w; x += gap) { out.push([x, 0, i++]); out.push([x, h, i++]); }
     for (let y = gap; y < h; y += gap) { out.push([0, y, i++]); out.push([w, y, i++]); }
-    bulbs.innerHTML = out.map(([x, y, k]) => `<i style="left:${x - 5}px;top:${y - 5}px;animation-delay:${(k % 3) * 0.4}s"></i>`).join('');
+    bulbs.innerHTML = out.map(([x, y, k]) => `<i style="left:${x - 3.5}px;top:${y - 3.5}px;animation-delay:${(k % 3) * 0.4}s"></i>`).join('');
   };
   placeBulbs();
   const roB = new ResizeObserver(placeBulbs); roB.observe(bulbs);
@@ -521,6 +578,37 @@ nav .mark .mt small{font:700 12px/1 "Courier Prime",monospace;color:var(--haze);
   document.querySelectorAll('.scene, .fr').forEach(el => io.observe(el));
   document.querySelectorAll('.rv').forEach(el => { if (!el.closest('.scene')) io.observe(el); });
 
+  /* ---------- light switch ---------- */
+  const themeBtn = $('themeBtn');
+  function applyTheme(t) {
+    if (t === 'light') document.documentElement.dataset.theme = 'light'; else delete document.documentElement.dataset.theme;
+    try { localStorage.setItem('sb-theme', t); } catch (e) {}
+    themeBtn.setAttribute('aria-pressed', String(t === 'light'));
+    themeBtn.setAttribute('aria-label', t === 'light' ? 'Turn the lights off' : 'Turn the lights on');
+    if (typeof sizeHero === 'function' && W) { TONES = t === 'light' ? ['#6a79a0', '#0e1424', '#d42a36'] : ['#8fa0c8', '#ffffff', '#e3303c']; atlas = makeAtlas(W < 720 ? 11 : 12); }
+    kickSky();
+  }
+  let flicking = false;
+  themeBtn.addEventListener('click', () => {
+    if (flicking) return;
+    const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+    if (reduce) return applyTheme(next);
+    flicking = true;
+    const fl = document.createElement('div'); fl.className = 'flick ' + (next === 'light' ? 'on' : 'off'); fl.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(fl);
+    setTimeout(() => applyTheme(next), next === 'light' ? 430 : 350);
+    fl.addEventListener('animationend', () => { fl.remove(); flicking = false; });
+  });
+  themeBtn.setAttribute('aria-pressed', String(document.documentElement.dataset.theme === 'light'));
+  if (document.documentElement.dataset.theme === 'light') themeBtn.setAttribute('aria-label', 'Turn the lights off');
+
+  /* ---------- daylight marquee: bulbs light up on hover or tap ---------- */
+  const marq = document.querySelector('.marquee');
+  let marqT;
+  marq.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') marq.classList.add('lit'); });
+  marq.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') marq.classList.remove('lit'); });
+  marq.addEventListener('pointerup', (e) => { if (e.pointerType !== 'mouse') { marq.classList.add('lit'); clearTimeout(marqT); marqT = setTimeout(() => marq.classList.remove('lit'), 4000); } });
+
   /* ---------- mobile menu ---------- */
   const menu = $('menu'), menuBtn = $('menuBtn');
   menu.querySelectorAll('li').forEach((li, i) => li.style.setProperty('--i', i));
@@ -532,7 +620,8 @@ nav .mark .mt small{font:700 12px/1 "Courier Prime",monospace;color:var(--haze);
 
   /* ---------- nav ---------- */
   const nav = $('nav');
-  addEventListener('scroll', () => nav.classList.toggle('solid', scrollY > innerHeight * 0.6), { passive: true });
+  const navSolid = () => nav.classList.toggle('solid', scrollY > 8);
+  addEventListener('scroll', navSolid, { passive: true }); navSolid();
 
   /* ---------- reel drag + buttons ---------- */
   const fr = $('frames');
@@ -588,7 +677,8 @@ nav .mark .mt small{font:700 12px/1 "Courier Prime",monospace;color:var(--haze);
   const cv = $('field'), cx = cv.getContext('2d'), hero = document.querySelector('.hero');
   let W = 0, H = 0, cols = 0, rows = 0, cell = 18, cells = [], drops = [], atlas = null, heroOn = true, heroRunning = false, lastH = 0, glitch = null, nextGlitch = 0;
   const mouse = { x: -9999, y: -9999 };
-  const TONES = ['#8fa0c8', '#ffffff', '#e3303c'];
+  const isLight = () => document.documentElement.dataset.theme === 'light';
+  let TONES = ['#8fa0c8', '#ffffff', '#e3303c'];
   function makeAtlas(px) {
     const s = Math.ceil(px * DPR * 1.3), c = document.createElement('canvas'), o = c.getContext('2d');
     c.width = s * 10; c.height = s * TONES.length;
@@ -602,6 +692,7 @@ nav .mark .mt small{font:700 12px/1 "Courier Prime",monospace;color:var(--haze);
     cell = W < 720 ? 16 : 20; cols = Math.ceil(W / cell); rows = Math.ceil(H / cell);
     cells = Array.from({ length: cols * rows }, () => ({ g: (Math.random() * 10) | 0, b: 0.05 + Math.random() * 0.07, h: 0 }));
     drops = Array.from({ length: Math.max(6, Math.round(cols * 0.22)) }, () => ({ c: (Math.random() * cols) | 0, y: Math.random() * rows, v: 3 + Math.random() * 6 }));
+    TONES = isLight() ? ['#6a79a0', '#0e1424', '#d42a36'] : ['#8fa0c8', '#ffffff', '#e3303c'];
     atlas = makeAtlas(W < 720 ? 11 : 12);
   }
   function drawHero(now) {
@@ -715,9 +806,127 @@ nav .mark .mt small{font:700 12px/1 "Courier Prime",monospace;color:var(--haze);
     const bx = KW * (0.25 + Math.random() * 1.0), by = -KH * 0.1 + Math.random() * KH * 0.45, th = Math.PI * 0.8 + (Math.random() - 0.5) * 0.18;
     for (let i = 0; i < n; i++) {
       const r = Math.random();
-      meteors.push({ x: bx + i * (40 + Math.random() * 90) * s, y: by + (Math.random() - 0.5) * 60 * s, dx: Math.cos(th), dy: Math.sin(th), v: (780 + Math.random() * 640) * s, len: (130 + Math.random() * 170) * s, life: 0, max: 0.7 + Math.random() * 0.8, delay: i * (0.08 + Math.random() * 0.25), w: 1.3 + Math.random() * 1.4, c: r < 0.08 ? '255,96,108' : r < 0.3 ? '255,233,181' : '220,232,255' });
+      meteors.push({ x: bx + i * (40 + Math.random() * 90) * s, y: by + (Math.random() - 0.5) * 60 * s, dx: Math.cos(th), dy: Math.sin(th), v: (780 + Math.random() * 640) * s, len: (130 + Math.random() * 170) * s, life: 0, max: 0.7 + Math.random() * 0.8, delay: i * (0.08 + Math.random() * 0.25), w: 1.3 + Math.random() * 1.4, c: r < 0.08 ? '255,96,108' : r < 0.3 ? '255,233,181' : '220,232,255', cl: r < 0.1 ? '212,42,54' : '30,42,80' });
     }
     nextMeteor = now + (shower ? 1800 : 450) + Math.random() * 1600;
+  }
+  /* ---------- daylight layers (light mode): paper planes over the scenes, clouds over the reel, a drafting table under the credits ---------- */
+  const reelEl = $('reel'), creditsEl = $('credits');
+  const INK = '30,42,80';
+  let planes = [], nextPlane = 0, clouds = [], sketches = [], nextSketch = 0;
+  function makeClouds() {
+    clouds = Array.from({ length: Math.max(5, Math.round(KW / 220)) }, () => {
+      const w = 220 + Math.random() * 260, h = w * 0.42, c = document.createElement('canvas'), o = c.getContext('2d');
+      c.width = Math.ceil(w); c.height = Math.ceil(h + 20);
+      const puffs = 5 + ((Math.random() * 4) | 0);
+      for (let pass = 0; pass < 2; pass++) for (let i = 0; i < puffs; i++) {
+        const t = i / (puffs - 1), r = h * (0.28 + Math.sin(t * Math.PI) * 0.22) * (0.85 + Math.random() * 0.3);
+        const x = w * (0.12 + t * 0.76), y = h * 0.62 - Math.sin(t * Math.PI) * h * 0.18 + (pass ? 0 : 10);
+        const gr = o.createRadialGradient(x, y, 0, x, y, r);
+        if (pass) { gr.addColorStop(0, 'rgba(255,255,255,.95)'); gr.addColorStop(0.6, 'rgba(255,255,255,.75)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); }
+        else { gr.addColorStop(0, 'rgba(150,170,205,.32)'); gr.addColorStop(1, 'rgba(150,170,205,0)'); }
+        o.fillStyle = gr; o.beginPath(); o.arc(x, y, r, 0, Math.PI * 2); o.fill();
+      }
+      const z = 0.4 + Math.random() * 0.6;
+      return { c, w, x: Math.random() * (KW + w) - w, y: Math.random() * KH * 1.2 - KH * 0.1, z, v: 6 + z * 16 };
+    });
+  }
+  function spawnPlanes(now) {
+    const n = Math.random() < 0.22 ? 3 : 1, s = Math.max(0.75, Math.min(1.2, KW / 1280)), fromLeft = Math.random() < 0.7;
+    const y0 = KH * (0.25 + Math.random() * 0.6);
+    for (let i = 0; i < n; i++) planes.push({ x: fromLeft ? -40 - i * 70 : KW + 40 + i * 70, y0: y0 + i * 34 * s, dir: fromLeft ? 1 : -1, v: (80 + Math.random() * 50) * s, rise: (14 + Math.random() * 18) * s, amp: (10 + Math.random() * 14) * s, ph: Math.random() * 6.28, size: (15 + Math.random() * 7) * s, age: 0, trail: [], loop: Math.random() < 0.18 ? 2 + Math.random() * 2 : -1 });
+    nextPlane = now + 2600 + Math.random() * 3200;
+  }
+  function drawPlane(p, ang) {
+    const s = p.size;
+    sg.save(); sg.translate(p.x, p.y); sg.rotate(ang); if (p.dir < 0) sg.scale(1, -1);
+    sg.beginPath(); sg.moveTo(s, 0); sg.lineTo(-s * 0.8, -s * 0.55); sg.lineTo(-s * 0.35, 0); sg.lineTo(-s * 0.8, s * 0.42); sg.closePath();
+    sg.fillStyle = '#ffffff'; sg.fill(); sg.lineWidth = 1.3; sg.strokeStyle = `rgba(${INK},.85)`; sg.stroke();
+    sg.beginPath(); sg.moveTo(s, 0); sg.lineTo(-s * 0.35, 0); sg.lineTo(-s * 0.55, s * 0.16); sg.stroke();
+    sg.restore();
+  }
+  function stepPlanes(now, dt) {
+    if (!reduce && now > nextPlane) spawnPlanes(now);
+    for (let i = planes.length - 1; i >= 0; i--) {
+      const p = planes[i]; p.age += dt;
+      let ang;
+      if (p.loop > 0 && p.age > p.loop && p.age < p.loop + 1.4) {
+        const k = (p.age - p.loop) / 1.4, a = k * Math.PI * 2, R = 34 * p.size / 18;
+        if (!p.lc) p.lc = [p.x, p.y - R * p.dir * 0];
+        p.x = p.lc[0] + Math.sin(a) * R * p.dir + p.dir * p.v * dt * 0; p.y = p.lc[1] - (1 - Math.cos(a)) * R;
+        ang = Math.atan2(-Math.sin(a), Math.cos(a) * p.dir);
+      } else {
+        if (p.lc && !p.lcDone) { p.lcDone = true; p.y0 = p.y + p.rise * p.age - Math.sin(p.age * 1.3 + p.ph) * p.amp; }
+        p.x += p.dir * p.v * dt;
+        const y = p.y0 - p.rise * p.age + Math.sin(p.age * 1.3 + p.ph) * p.amp, vy = (y - p.y) / Math.max(dt, 1e-3);
+        p.y = y; ang = Math.atan2(vy, p.dir * p.v);
+      }
+      const last = p.trail[p.trail.length - 1];
+      if (!last || Math.hypot(last[0] - p.x, last[1] - p.y) > 7) { p.trail.push([p.x, p.y]); if (p.trail.length > 46) p.trail.shift(); }
+      p.trail.forEach((q, k) => { sg.fillStyle = `rgba(${INK},${(0.32 * k / p.trail.length).toFixed(3)})`; sg.fillRect(q[0] - 1, q[1] - 1, 2, 2); });
+      drawPlane(p, ang);
+      if (p.x < -120 || p.x > KW + 120 || p.y < -120) planes.splice(i, 1);
+    }
+  }
+  function stepClouds(dt) {
+    const par = scrollY * 0.06;
+    for (const c of clouds) {
+      if (!reduce) c.x += c.v * dt;
+      if (c.x > KW + 20) { c.x = -c.w - 20; c.y = Math.random() * KH * 1.2 - KH * 0.1; }
+      const y = (((c.y - par * c.z) % (KH * 1.3)) + KH * 1.3) % (KH * 1.3) - KH * 0.15;
+      sg.globalAlpha = 0.65 + c.z * 0.35; sg.drawImage(c.c, c.x, y, c.w * (0.7 + c.z * 0.3), c.c.height * (0.7 + c.z * 0.3));
+    }
+    sg.globalAlpha = 1;
+  }
+  const NOTES = ['5M \u2192 50K', '2 h \u2192 7 min', '4 h \u2192 30 min', '~90% faster', '20 teams', '60 flows', '3 protocols', 'p99 < 1 s', 'n = 7 levels', '25% less toil'];
+  function jitterLine(x0, y0, x1, y1) { const n = 8, pts = []; for (let i = 0; i <= n; i++) { const t = i / n; pts.push([x0 + (x1 - x0) * t + (Math.random() - 0.5) * 1.2, y0 + (y1 - y0) * t + (Math.random() - 0.5) * 1.2]); } return pts; }
+  function spawnSketch(now) {
+    const x = KW * (0.06 + Math.random() * 0.7), y = scrollY + KH * (0.15 + Math.random() * 0.7), kind = Math.random();
+    const s = { born: now, x, y, paths: [], label: null };
+    if (kind < 0.4) { const w = 140 + Math.random() * 220; s.paths.push(jitterLine(x, y, x + w, y), jitterLine(x, y - 7, x, y + 7), jitterLine(x + w, y - 7, x + w, y + 7)); s.label = [NOTES[(Math.random() * NOTES.length) | 0], x + w / 2, y - 10]; }
+    else if (kind < 0.7) { const w = 90 + Math.random() * 120, h = 50 + Math.random() * 60; s.paths.push(jitterLine(x, y, x + w, y), jitterLine(x + w, y, x + w, y + h), jitterLine(x + w, y + h, x, y + h), jitterLine(x, y + h, x, y)); s.label = [['API', 'QUEUE', 'DB', 'CACHE', 'REPLAY', 'DIFF'][(Math.random() * 6) | 0], x + w / 2, y + h / 2 + 4]; }
+    else { const r = 30 + Math.random() * 40, pts = []; for (let i = 0; i <= 28; i++) { const a = i / 28 * Math.PI * 2.1; pts.push([x + Math.cos(a) * r * (1 + (Math.random() - 0.5) * 0.04), y + Math.sin(a) * r * (1 + (Math.random() - 0.5) * 0.04)]); } s.paths.push(pts); s.paths.push(jitterLine(x + r * 0.7, y + r * 0.7, x + r * 1.6, y + r * 1.5)); s.label = [NOTES[(Math.random() * NOTES.length) | 0], x + r * 1.7, y + r * 1.8]; }
+    sketches.push(s); if (sketches.length > 7) sketches.shift();
+    nextSketch = now + 1300 + Math.random() * 1700;
+  }
+  function stepDraft(now) {
+    const off = scrollY % 24, offM = scrollY % 120;
+    sg.lineWidth = 1;
+    sg.strokeStyle = `rgba(${INK},.05)`; sg.beginPath();
+    for (let x = 0; x <= KW; x += 24) { sg.moveTo(x + 0.5, 0); sg.lineTo(x + 0.5, KH); }
+    for (let y = -off; y <= KH; y += 24) { sg.moveTo(0, y + 0.5); sg.lineTo(KW, y + 0.5); }
+    sg.stroke();
+    sg.strokeStyle = `rgba(${INK},.09)`; sg.beginPath();
+    for (let x = 0; x <= KW; x += 120) { sg.moveTo(x + 0.5, 0); sg.lineTo(x + 0.5, KH); }
+    for (let y = -offM; y <= KH; y += 120) { sg.moveTo(0, y + 0.5); sg.lineTo(KW, y + 0.5); }
+    sg.stroke();
+    if (reduce) return;
+    if (now > nextSketch) spawnSketch(now);
+    sg.lineCap = 'round'; sg.lineJoin = 'round';
+    for (let i = sketches.length - 1; i >= 0; i--) {
+      const s = sketches[i], age = (now - s.born) / 1000;
+      const draw = Math.min(1, age / 1.1), fade = age < 4 ? 1 : Math.max(0, 1 - (age - 4) / 1.2);
+      if (fade <= 0) { sketches.splice(i, 1); continue; }
+      sg.strokeStyle = `rgba(${INK},${(0.42 * fade).toFixed(3)})`; sg.lineWidth = 1.2;
+      const total = s.paths.length;
+      s.paths.forEach((pts, k) => {
+        const local = Math.min(1, Math.max(0, draw * total - k)); if (local <= 0) return;
+        const upto = Math.max(1, Math.floor(local * (pts.length - 1)));
+        sg.beginPath(); pts.slice(0, upto + 1).forEach((q, j) => (j ? sg.lineTo(q[0], q[1] - scrollY) : sg.moveTo(q[0], q[1] - scrollY))); sg.stroke();
+      });
+      if (s.label && draw >= 1) { sg.fillStyle = `rgba(${INK},${(0.55 * fade).toFixed(3)})`; sg.font = '700 12px "Courier Prime", ui-monospace, monospace'; sg.textAlign = 'center'; sg.fillText(s.label[0], s.label[1], s.label[2] - scrollY); }
+    }
+  }
+  function drawDay(now, dt) {
+    if (!clouds.length) makeClouds();
+    const zones = [[scenesEl, stepPlanes], [reelEl, null], [creditsEl, stepDraft]];
+    for (const [el, fn] of zones) {
+      const r = el.getBoundingClientRect(), y0 = Math.max(0, r.top), y1 = Math.min(KH, r.bottom);
+      if (y1 <= y0) continue;
+      sg.save(); sg.beginPath(); sg.rect(0, y0, KW, y1 - y0); sg.clip();
+      if (fn === stepPlanes) stepPlanes(now, dt); else if (fn === stepDraft) stepDraft(now); else stepClouds(dt);
+      sg.restore();
+    }
   }
   function drawSky(now) {
     const A = skyAlpha();
@@ -725,29 +934,31 @@ nav .mark .mt small{font:700 12px/1 "Courier Prime",monospace;color:var(--haze);
     if (A <= 0.001) { skyRun = false; return; }
     const dt = Math.min(0.05, (now - lastK) / 1000 || 0.016); lastK = now;
     sg.globalAlpha = A;
+    const lt = isLight();
+    if (lt) { sg.globalAlpha = 1; drawDay(now, dt); if (reduce) { skyRun = false; return; } requestAnimationFrame(drawSky); return; }
     sg.drawImage(haze, 0, 0, KW, KH);
     const span = KH * 1.6, par = scrollY * 0.04;
     for (const s of skyStars) {
       const y = (((s.y - par * s.z) % span) + span) % span - KH * 0.3;
       if (y < -4 || y > KH + 4) continue;
       const tw = reduce ? 0.8 : 0.45 + 0.55 * Math.abs(Math.sin(now / 1000 * s.sp + s.ph));
-      sg.fillStyle = `rgba(225,232,255,${(A * tw * (0.3 + 0.55 * s.z)).toFixed(3)})`;
+      sg.fillStyle = lt ? `rgba(40,52,90,${(A * tw * (0.12 + 0.25 * s.z)).toFixed(3)})` : `rgba(225,232,255,${(A * tw * (0.3 + 0.55 * s.z)).toFixed(3)})`;
       sg.fillRect(s.x, y, s.r, s.r);
     }
     if (!reduce) {
       if (now > nextMeteor) spawnMeteor(now);
-      sg.globalCompositeOperation = 'lighter'; sg.lineCap = 'round';
+      sg.globalCompositeOperation = lt ? 'source-over' : 'lighter'; sg.lineCap = 'round';
       for (let i = meteors.length - 1; i >= 0; i--) {
-        const m = meteors[i];
+        const m = meteors[i], mc = lt ? m.cl : m.c, ma = lt ? 0.55 : 1;
         if (m.delay > 0) { m.delay -= dt; continue; }
         m.life += dt; m.x += m.dx * m.v * dt; m.y += m.dy * m.v * dt;
         const t = m.life / m.max, f0 = t < 0.15 ? t / 0.15 : Math.max(0, 1 - (t - 0.15) / 0.85), e = f0 * f0 * (3 - 2 * f0);
         const tl = m.len * (0.35 + 0.65 * Math.min(1, t * 3)), tx = m.x - m.dx * tl, ty = m.y - m.dy * tl;
         const gr = sg.createLinearGradient(m.x, m.y, tx, ty);
-        gr.addColorStop(0, `rgba(${m.c},${(0.95 * e).toFixed(3)})`); gr.addColorStop(0.2, `rgba(${m.c},${(0.55 * e).toFixed(3)})`); gr.addColorStop(1, `rgba(${m.c},0)`);
+        gr.addColorStop(0, `rgba(${mc},${(0.95 * e * ma).toFixed(3)})`); gr.addColorStop(0.2, `rgba(${mc},${(0.55 * e * ma).toFixed(3)})`); gr.addColorStop(1, `rgba(${mc},0)`);
         sg.strokeStyle = gr; sg.lineWidth = m.w; sg.beginPath(); sg.moveTo(m.x, m.y); sg.lineTo(tx, ty); sg.stroke();
-        sg.fillStyle = `rgba(${m.c},${(0.22 * e).toFixed(3)})`; sg.beginPath(); sg.arc(m.x, m.y, m.w * 5, 0, Math.PI * 2); sg.fill();
-        sg.fillStyle = `rgba(255,255,255,${(0.9 * e).toFixed(3)})`; sg.beginPath(); sg.arc(m.x, m.y, m.w * 0.9, 0, Math.PI * 2); sg.fill();
+        sg.fillStyle = `rgba(${mc},${(0.22 * e * ma).toFixed(3)})`; sg.beginPath(); sg.arc(m.x, m.y, m.w * 5, 0, Math.PI * 2); sg.fill();
+        sg.fillStyle = lt ? `rgba(14,20,36,${(0.6 * e).toFixed(3)})` : `rgba(255,255,255,${(0.9 * e).toFixed(3)})`; sg.beginPath(); sg.arc(m.x, m.y, m.w * 0.9, 0, Math.PI * 2); sg.fill();
         if (m.life >= m.max) meteors.splice(i, 1);
       }
       sg.globalCompositeOperation = 'source-over';
@@ -758,7 +969,7 @@ nav .mark .mt small{font:700 12px/1 "Courier Prime",monospace;color:var(--haze);
   }
   function kickSky() { if (!skyRun && skyAlpha() > 0.001) { skyRun = true; lastK = performance.now(); requestAnimationFrame(drawSky); } else if (reduce && skyAlpha() > 0.001) requestAnimationFrame(drawSky); }
   addEventListener('scroll', kickSky, { passive: true });
-  addEventListener('resize', () => { sizeSky(); kickSky(); });
+  addEventListener('resize', () => { sizeSky(); clouds = []; kickSky(); });
   sizeSky(); kickSky();
 
   /* ---------- 3D stadium ---------- */
@@ -800,11 +1011,11 @@ nav .mark .mt small{font:700 12px/1 "Courier Prime",monospace;color:var(--haze);
     g.fillStyle = '#20263a'; g.fillRect(b[0] - hw, b[1] - hh, hw * 2, hh * 1.4);
     g.fillStyle = '#fffbe8';
     for (let i = 0; i < 4; i++) for (let j = 0; j < 2; j++) g.fillRect(b[0] - hw + hw * 0.12 + i * hw * 0.47, b[1] - hh + hh * 0.15 + j * hh * 0.6, hw * 0.34, hh * 0.42);
-    g.globalCompositeOperation = 'lighter';
+    g.globalCompositeOperation = 'lighter'; g.globalAlpha = isLight() ? 0.35 : 1;
     const r = Math.max(14, 2600 / b[2]);
     const gl = g.createRadialGradient(b[0], b[1], 0, b[0], b[1], r); gl.addColorStop(0, 'rgba(255,250,230,.75)'); gl.addColorStop(0.3, 'rgba(225,235,255,.3)'); gl.addColorStop(1, 'rgba(160,180,255,0)');
     g.fillStyle = gl; g.beginPath(); g.arc(b[0], b[1], r, 0, Math.PI * 2); g.fill();
-    g.globalCompositeOperation = 'source-over';
+    g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1;
   }
   /* ---------- super over: game state ---------- */
   const G = { mode: 'idle', runs: 0, wk: 0, ball: 0, target: 0, log: [], del: null, swingAt: -1e9, stumpsOut: 0, best: 0, to: 0 };
@@ -910,7 +1121,7 @@ nav .mark .mt small{font:700 12px/1 "Courier Prime",monospace;color:var(--haze);
     } else setCall(`Short by ${G.target - G.runs}. ${G.runs}/${G.wk} chasing ${G.target}. One more over?`, true);
   }
   function burst(p) {
-    for (let k = 0; k < 90; k++) { const th = Math.random() * Math.PI * 2, ph = Math.acos(2 * Math.random() - 1), sp = 0.6 + Math.random() * 0.5; sparks.push({ p: [p[0], p[1], p[2]], v: [Math.sin(ph) * Math.cos(th) * sp, Math.cos(ph) * sp, Math.sin(ph) * Math.sin(th) * sp], life: 1, c: ['#ffffff', '#e3303c', '#ffd9a0', '#9fc0ff'][k % 4] }); }
+    for (let k = 0; k < 90; k++) { const th = Math.random() * Math.PI * 2, ph = Math.acos(2 * Math.random() - 1), sp = 0.6 + Math.random() * 0.5; sparks.push({ p: [p[0], p[1], p[2]], v: [Math.sin(ph) * Math.cos(th) * sp, Math.cos(ph) * sp, Math.sin(ph) * Math.sin(th) * sp], life: 1, c: (isLight() ? ['#0e1424', '#d42a36', '#d97706', '#1d4ed8'] : ['#ffffff', '#e3303c', '#ffd9a0', '#9fc0ff'])[k % 4] }); }
   }
   function batAngle(now) { const k = Math.min(1, (now - G.swingAt) / 220); return now - G.swingAt > 750 ? 0.25 : 0.25 + 2.1 * (1 - (1 - k) * (1 - k)); }
   function drawFig(f, C, now) {
@@ -942,10 +1153,11 @@ nav .mark .mt small{font:700 12px/1 "Courier Prime",monospace;color:var(--haze);
     if (playing) { const tgt = Math.round(ang / (Math.PI * 2)) * Math.PI * 2; ang += (tgt - ang) * Math.min(1, dt * 2.5); angV = 0; }
     else if (drag === null) { angV += ((reduce ? 0 : 0.0016) - angV) * 0.02; ang += angV; } else { ang += angV; angV *= 0.85; }
     const C = cam();
-    const sky = g.createLinearGradient(0, 0, 0, SH); sky.addColorStop(0, '#04060c'); sky.addColorStop(0.55, '#121b36'); sky.addColorStop(1, '#0a0f1e');
+    const LT = isLight(), sky = g.createLinearGradient(0, 0, 0, SH);
+    if (LT) { sky.addColorStop(0, '#8fb3e2'); sky.addColorStop(0.6, '#cfdff3'); sky.addColorStop(1, '#e8eff8'); } else { sky.addColorStop(0, '#04060c'); sky.addColorStop(0.55, '#121b36'); sky.addColorStop(1, '#0a0f1e'); }
     g.fillStyle = sky; g.fillRect(0, 0, SW, SH);
     g.fillStyle = '#fff';
-    for (const [x, y, r] of stars) { g.globalAlpha = 0.4 + 0.3 * Math.sin(now / 900 + x * 40); g.fillRect((((x + ang * 0.05) % 1) + 1) % 1 * SW, y * SH, r, r); }
+    if (!LT) for (const [x, y, r] of stars) { g.globalAlpha = 0.4 + 0.3 * Math.sin(now / 900 + x * 40); g.fillRect((((x + ang * 0.05) % 1) + 1) % 1 * SW, y * SH, r, r); }
     g.globalAlpha = 1;
     const fld = []; for (let i = 0; i < 60; i++) fld.push(ring(1.05, 0, i / 60 * Math.PI * 2));
     const fp = poly(fld, C), fc = proj([0, 0, 0], C);
@@ -963,7 +1175,7 @@ nav .mark .mt small{font:700 12px/1 "Courier Prime",monospace;color:var(--haze);
       if (a && b) { g.strokeStyle = out ? '#ffb3b9' : '#fff'; g.lineWidth = 1.6; g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke(); }
     }
     g.globalCompositeOperation = 'lighter';
-    for (const t of towers) {
+    if (!LT) for (const t of towers) {
       const L = proj(t.top, C), A = proj([t.base[0] * 0.15 - 8, 0, t.base[2] * 0.15], C), B = proj([t.base[0] * 0.15 + 8, 0, t.base[2] * 0.15], C);
       if (L && A && B) { const gb = g.createLinearGradient(L[0], L[1], (A[0] + B[0]) / 2, A[1]); gb.addColorStop(0, 'rgba(255,255,255,.16)'); gb.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gb; g.beginPath(); g.moveTo(L[0], L[1]); g.lineTo(A[0], A[1]); g.lineTo(B[0], B[1]); g.closePath(); g.fill(); }
     }
@@ -977,13 +1189,13 @@ nav .mark .mt small{font:700 12px/1 "Courier Prime",monospace;color:var(--haze);
     for (const [z, kind, ps, f] of list) {
       if (kind === 1) { drawTower(ps[0], ps[1]); continue; }
       if (kind === 2) { drawFig(f, C, now); continue; }
-      const sh = Math.max(0.55, Math.min(1.25, 140 / z)), col = `rgb(${f.col.map(v => Math.round(v * sh)).join(',')})`;
+      const sh = Math.max(0.55, Math.min(1.25, 140 / z)), col = LT ? `rgb(${f.col.map((v, i) => Math.round((v + [128, 134, 140][i]) * Math.min(1.08, 0.8 + sh * 0.2))).join(',')})` : `rgb(${f.col.map(v => Math.round(v * sh)).join(',')})`;
       path(ps); g.fillStyle = col; g.fill(); g.strokeStyle = col; g.lineWidth = 1; g.stroke();
       if (f.crowd) for (const c of f.crowd) {
         if (Math.random() < 0.0015) c.f = 0.8;
         const q = proj(c.p, C); if (!q) continue;
         const s = Math.max(1, Math.round(160 / q[2]));
-        g.fillStyle = c.f > 0.05 ? `rgba(255,255,255,${c.f.toFixed(2)})` : 'rgba(120,140,190,.35)';
+        g.fillStyle = c.f > 0.05 ? `rgba(255,255,255,${c.f.toFixed(2)})` : LT ? 'rgba(60,70,105,.4)' : 'rgba(120,140,190,.35)';
         g.fillRect(Math.round(q[0]), Math.round(q[1]), s, s); c.f *= 0.93;
       }
     }

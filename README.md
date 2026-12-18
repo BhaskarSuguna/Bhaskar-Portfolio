@@ -2,7 +2,7 @@
 
 Personal portfolio of Tirupathi Suguna Bhaskar, a backend and full-stack engineer based in Bengaluru.
 
-The whole site is one self-contained `index.html`: plain HTML, CSS and JavaScript with no build step and no frameworks. The animations (the digit field, meteor sky, film-strip reel, scroll-driven credits and the 3D cricket stadium with its super over game) are drawn with the canvas API.
+The whole site is one self-contained `index.html`: plain HTML, CSS and JavaScript with no build step and no frameworks. It has a dark and a light mode, switched with the light-bulb button, which remembers each visitor's choice. The animations (the digit field, the meteor sky in dark mode, the paper planes, clouds and drafting table in light mode, the film-strip reel, the scroll-driven credits and the 3D cricket stadium with its super over game) are drawn with the canvas API.
 
 ## Run it locally
 
